@@ -21,7 +21,7 @@ Compile / scalacOptions ++= Seq(
 
 libraryDependencies ++= {
   val pekkoV = "2.0.0"
-  val logbackClassicV = "1.6.6"
+  val logbackClassicV = "1.6.8"
   Seq(
     "org.apache.pekko" %% "pekko-actor" % pekkoV,
     "org.apache.pekko" %% "pekko-slf4j" % pekkoV,
@@ -32,4 +32,12 @@ libraryDependencies ++= {
 
 // Option needed for JDK >= 24, where “sun.misc.Unsafe” mechanisms were “terminally deprecated”, they will will be removed in JDK 26 (in March2026)
 //run / javaOptions += "--sun-misc-unsafe-memory-access=allow"
+
+commands ++= Seq(
+  PekkoCommands.start,
+  PekkoCommands.status,
+  PekkoCommands.list,
+  PekkoCommands.stop,
+  PekkoCommands.stopAll
+)
 
