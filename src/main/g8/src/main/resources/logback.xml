@@ -5,7 +5,8 @@
     <appender name="STDOUT" target="System.out" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <!-- <pattern>[%date{ISO8601}] [%level] [%logger] [%thread] [%X{pekkoSource}] - %msg%n</pattern> -->
-            <pattern>%-5level [%date{ISO8601}] [%X{pekkoSource}] - %msg%n</pattern>
+            <!-- <pattern>%-5level [%date{ISO8601}] [%X{pekkoSource}] - %msg%n</pattern> -->
+            <pattern>%highlight(%-5level) %cyan([%date{HH:mm:ss.SSS}]) %green([%X{pekkoSource}]) - %msg%n</pattern>
         </encoder>
     </appender>
 
